@@ -6,9 +6,7 @@ $isLocalHost = in_array($requestHost, ['localhost', '127.0.0.1'], true)
     || strpos($requestHost, 'localhost:') === 0
     || strpos($requestHost, '127.0.0.1:') === 0;
 
-if (is_file($localConfigPath)) {
-    $databaseConfig = require $localConfigPath;
-} elseif ($isLocalHost) {
+if ($isLocalHost) {
     $databaseConfig = [
         'host' => '127.0.0.1',
         'port' => 3307,
@@ -16,6 +14,8 @@ if (is_file($localConfigPath)) {
         'username' => 'root',
         'password' => '',
     ];
+} elseif (is_file($localConfigPath)) {
+    $databaseConfig = require $localConfigPath;
 } else {
     error_log('Database configuration file is missing.');
     http_response_code(500);
