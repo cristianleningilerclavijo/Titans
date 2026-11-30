@@ -273,6 +273,17 @@ a {
   text-shadow: 10px 12px 0 rgba(255, 77, 0, 0.85);
 }
 
+.hero__visual-caption {
+  position: absolute;
+  right: 4%;
+  bottom: 10%;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.7;
+}
+
 .section__eyebrow {
   color: var(--color-primario);
   font-size: 0.75rem;
