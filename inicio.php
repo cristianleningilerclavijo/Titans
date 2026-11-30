@@ -94,10 +94,8 @@ $serviceThemes = [
           </div>
         </div>
         <div class="hero__visual" aria-hidden="true" data-reveal="right">
-          <img class="hero__visual-image" src="uploads/demo/44444444444444444444444444444401.jpg" alt="">
           <div class="hero__visual-orbit"></div>
           <div class="hero__visual-mark">T</div>
-          <p class="hero__visual-caption">CREATE<br>&amp; EVOLVE</p>
         </div>
       </div>
     </section>
