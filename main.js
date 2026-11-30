@@ -97,6 +97,40 @@ if (themeToggle) {
 }
 
 const contactForm = document.getElementById('contactForm');
+const contactFormDisclosure = document.getElementById('contactFormDisclosure');
+
+if (contactFormDisclosure) {
+  const disclosureSummary = contactFormDisclosure.querySelector('summary');
+  const disclosureForm = contactFormDisclosure.querySelector('form');
+
+  if (disclosureSummary && disclosureForm) {
+    const updateDisclosureLabel = () => {
+      disclosureSummary.textContent = contactFormDisclosure.open ? 'Ocultar formulario' : 'Contáctanos';
+    };
+
+    const scrollToContactForm = () => {
+      window.requestAnimationFrame(() => {
+        disclosureForm.scrollIntoView({
+          behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      });
+    };
+
+    updateDisclosureLabel();
+    contactFormDisclosure.addEventListener('toggle', () => {
+      updateDisclosureLabel();
+
+      if (contactFormDisclosure.open) {
+        scrollToContactForm();
+      }
+    });
+
+    if (contactFormDisclosure.open) {
+      scrollToContactForm();
+    }
+  }
+}
 
 if (contactForm) {
   const contactFields = Array.from(contactForm.querySelectorAll('input, textarea'))

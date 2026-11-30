@@ -8,6 +8,7 @@ $contactFlash = $_SESSION['contact_flash'] ?? [];
 unset($_SESSION['contact_flash']);
 $contactErrors = $contactFlash['errors'] ?? [];
 $contactValues = $contactFlash['values'] ?? [];
+$showContactForm = !empty($contactFlash['success']) || !empty($contactErrors);
 
 $stmt = $pdo->query(
     'SELECT id, title, description, icon, image_path
@@ -263,35 +264,38 @@ $serviceThemes = [
           </div>
         <?php endif; ?>
 
-        <form class="contact-form" id="contactForm" method="post" action="contacto.php">
-          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($contactCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
+        <details class="contact-form-disclosure" id="contactFormDisclosure" <?= $showContactForm ? 'open' : '' ?>>
+          <summary class="btn btn--primary contact-form-disclosure__toggle">Contáctanos</summary>
+          <form class="contact-form" id="contactForm" method="post" action="contacto.php">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($contactCsrfToken, ENT_QUOTES, 'UTF-8') ?>">
 
-          <div class="contact-form__field">
-            <label for="contactName">Nombre</label>
-            <input id="contactName" name="name" type="text" autocomplete="name" minlength="2" maxlength="120" value="<?= htmlspecialchars($contactValues['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" aria-describedby="contactNameError" required>
-            <span class="contact-form__error" id="contactNameError" aria-live="polite"></span>
-          </div>
+            <div class="contact-form__field">
+              <label for="contactName">Nombre</label>
+              <input id="contactName" name="name" type="text" autocomplete="name" minlength="2" maxlength="120" value="<?= htmlspecialchars($contactValues['name'] ?? '', ENT_QUOTES, 'UTF-8') ?>" aria-describedby="contactNameError" required>
+              <span class="contact-form__error" id="contactNameError" aria-live="polite"></span>
+            </div>
 
-          <div class="contact-form__field">
-            <label for="contactEmail">Correo electrónico</label>
-            <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="190" value="<?= htmlspecialchars($contactValues['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>" aria-describedby="contactEmailError" required>
-            <span class="contact-form__error" id="contactEmailError" aria-live="polite"></span>
-          </div>
+            <div class="contact-form__field">
+              <label for="contactEmail">Correo electrónico</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" maxlength="190" value="<?= htmlspecialchars($contactValues['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>" aria-describedby="contactEmailError" required>
+              <span class="contact-form__error" id="contactEmailError" aria-live="polite"></span>
+            </div>
 
-          <div class="contact-form__field">
-            <label for="contactSubject">Asunto <span>(opcional)</span></label>
-            <input id="contactSubject" name="subject" type="text" maxlength="180" value="<?= htmlspecialchars($contactValues['subject'] ?? '', ENT_QUOTES, 'UTF-8') ?>" aria-describedby="contactSubjectError">
-            <span class="contact-form__error" id="contactSubjectError" aria-live="polite"></span>
-          </div>
+            <div class="contact-form__field">
+              <label for="contactSubject">Asunto <span>(opcional)</span></label>
+              <input id="contactSubject" name="subject" type="text" maxlength="180" value="<?= htmlspecialchars($contactValues['subject'] ?? '', ENT_QUOTES, 'UTF-8') ?>" aria-describedby="contactSubjectError">
+              <span class="contact-form__error" id="contactSubjectError" aria-live="polite"></span>
+            </div>
 
-          <div class="contact-form__field">
-            <label for="contactMessage">Mensaje</label>
-            <textarea id="contactMessage" name="message" minlength="10" maxlength="5000" rows="5" aria-describedby="contactMessageError" required><?= htmlspecialchars($contactValues['message'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
-            <span class="contact-form__error" id="contactMessageError" aria-live="polite"></span>
-          </div>
+            <div class="contact-form__field">
+              <label for="contactMessage">Mensaje</label>
+              <textarea id="contactMessage" name="message" minlength="10" maxlength="5000" rows="5" aria-describedby="contactMessageError" required><?= htmlspecialchars($contactValues['message'] ?? '', ENT_QUOTES, 'UTF-8') ?></textarea>
+              <span class="contact-form__error" id="contactMessageError" aria-live="polite"></span>
+            </div>
 
-          <button class="btn btn--primary contact-form__submit" type="submit">Enviar mensaje</button>
-        </form>
+            <button class="btn btn--primary contact-form__submit" type="submit">Enviar mensaje</button>
+          </form>
+        </details>
       </div>
     </section>
   </main>

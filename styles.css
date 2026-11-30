@@ -922,6 +922,24 @@ html.has-scroll-reveal [data-reveal][data-reveal-state="visible"] {
   margin-bottom: 1.5rem;
 }
 
+.contact-form-disclosure {
+  width: min(100%, 720px);
+  margin-top: 1.5rem;
+}
+
+.contact-form-disclosure__toggle {
+  cursor: pointer;
+  list-style: none;
+}
+
+.contact-form-disclosure__toggle::marker {
+  content: "";
+}
+
+.contact-form-disclosure__toggle::-webkit-details-marker {
+  display: none;
+}
+
 .contact__status {
   width: min(100%, 720px);
   margin-top: 1.25rem;
@@ -952,6 +970,7 @@ html.has-scroll-reveal [data-reveal][data-reveal-state="visible"] {
   border-radius: var(--radio);
   background: #ffffff;
   color: #17191d;
+  scroll-margin-top: 90px;
 }
 
 .contact-form__field {
@@ -1007,15 +1026,6 @@ html.has-scroll-reveal [data-reveal][data-reveal-state="visible"] {
   border: 0;
   font: inherit;
   cursor: pointer;
-}
-
-.contact .btn--primary {
-  color: #ffffff;
-  background-color: #17191d;
-}
-
-.contact .btn--primary:hover {
-  background-color: #30343b;
 }
 
 .footer__links a:hover,
